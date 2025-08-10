@@ -1,0 +1,279 @@
+% Turabian Formatting for Research Papers Template
+% Adapted for DSB-SC Research Paper
+
+\documentclass{turabian-researchpaper}
+
+\usepackage[utf8]{inputenc}
+\usepackage{csquotes, ellipsis}
+\usepackage{graphicx} % For including images
+\usepackage{amsmath} % For mathematical equations
+\usepackage{booktabs} % For professional-looking tables
+
+% Specify paper size with geometry package
+\usepackage[pass, letterpaper]{geometry}
+
+% Set path for images
+\graphicspath{{./images/}} % Create an 'images' folder in your project directory
+
+% For citations, use the biblatex-chicago package
+\usepackage{biblatex-chicago}
+\addbibresource{works-cited.bib}
+
+% Information for title page
+\title{Analysis of Double Sideband Suppressed Carrier (DSB-SC) Modulation}
+\subtitle{Experimental and Theoretical Investigation}
+\author{Author's Name}
+\course{Communication Systems}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Modulation plays a crucial role in communication systems, allowing signals to be transmitted efficiently over long distances. This paper examines Double Sideband Suppressed Carrier (DSB-SC) modulation, a method that enhances power efficiency by removing the carrier component. By conducting both software simulations and hardware experiments, the study evaluates how modulation and demodulation are achieved. The findings confirm the successful suppression of the carrier and effective signal recovery. Additionally, the paper explores practical applications, benefits, and potential challenges of using DSB-SC in real-world communication systems.
+
+\textbf{Keywords}: DSB-SC, Amplitude Modulation, Communication Systems, Carrier Suppression, Signal Processing
+\end{abstract}
+
+\section{Introduction}
+
+Modulation is an essential process in communication systems, allowing signals to be transmitted over various mediums with minimal loss and interference. Among the different modulation techniques, Amplitude Modulation (AM) plays a critical role in broadcasting and signal transmission.
+
+\begin{table}[h]
+    \centering
+    \caption{Comparison of Modulation Techniques}
+    \begin{tabular}{lcccc}
+        \toprule
+        \textbf{Modulation Type} & \textbf{Carrier} & \textbf{Sidebands} & \textbf{Power Efficiency} & \textbf{Bandwidth} \\
+        \midrule
+        DSB-SC & Suppressed & Both & High (100\%) & $2f_m$ \\
+        AM & Present & Both & Low (33\% max) & $2f_m$ \\
+        SSB & Suppressed & One & High (100\%) & $f_m$ \\
+        VSB & Partial & Both + partial & Medium & $f_m < BW < 2f_m$ \\
+        \bottomrule
+    \end{tabular}
+    \label{tab:modulation-comparison}
+\end{table}
+
+The spectral efficiency of DSB-SC becomes particularly valuable in bandwidth-constrained systems, as it maintains the complete message information in both sidebands while eliminating the non-informative carrier component. This characteristic makes DSB-SC a fundamental building block for more advanced modulation schemes like Quadrature Amplitude Modulation (QAM), which is widely used in modern digital communication standards including 5G and digital television.
+
+One of the significant variations of AM is Double Sideband Suppressed Carrier (DSB-SC) modulation, which eliminates the carrier wave, improving power efficiency and bandwidth utilization. This research aims to investigate the principles, experimental implementation, and applications of DSB-SC.
+
+\newpage
+\section{Theory and Background}
+
+DSB-SC modulation is a type of AM where only the sidebands are transmitted while the carrier is suppressed. The mathematical representation of a modulated DSB-SC signal is given by:
+
+\begin{equation}
+s(t) = m(t) \cdot \cos(2\pi f_c t)
+\end{equation}
+
+where $m(t)$ is the message signal, and $f_c$ is the carrier frequency. The power spectral density (PSD) of the DSB-SC signal can be expressed as:
+
+\begin{equation}
+S_{DSB-SC}(f) = \frac{1}{4} \left[ M(f-f_c) + M(f+f_c) \right]
+\end{equation}
+
+where $M(f)$ is the Fourier transform of the message signal $m(t)$. This shows the complete suppression of the carrier component at frequency $f_c$.
+
+The suppression of the carrier enhances efficiency but requires coherent detection for accurate demodulation. The demodulation process can be mathematically represented as:
+
+\begin{equation}
+m(t) = \text{LPF}\left\{ s(t) \cdot \cos(2\pi f_c t) \right\}
+\end{equation}
+
+where LPF denotes the low-pass filtering operation to recover the original message signal.
+
+\newpage
+\section{Experimental Setup}
+\label{sec:setup}
+
+\subsection{Software Simulation (LabVIEW)}
+\begin{enumerate}
+    \item A signal generator producing an analog message signal at \textbf{1 kHz} (FM - Message Frequency)
+    
+    \item A carrier signal generator providing a high-frequency signal at \textbf{10 kHz} (FC - Carrier Frequency)
+    
+    \item A multiplier circuit to generate the modulated signal
+    
+    \item A second multiplier circuit for demodulation using the same carrier signal
+    
+    \item A low-pass filter with: cutoff frequency of \textbf{2 kHz}, order of \textbf{4} for signal recovery
+
+\end{enumerate}
+
+\begin{figure}
+                \centering
+                \includegraphics[width=1\linewidth]{HJK.png}
+                \caption{Diagram represents the full experimental setup}
+                \label{fig:enter-label}
+            \end{figure}
+
+                
+\newpage
+\subsection{Hardware Implementation}
+The same circuit was built in hardware, time domain graph was obtained.
+\begin{figure}
+                \centering
+                \includegraphics[width=1\linewidth]{imge.png}
+                \caption{Time-domain graph}
+                \label{fig:enter-label}
+            \end{figure}
+
+
+
+\newpage
+\section{Methodology}
+
+The experimental procedure followed these steps:
+
+\begin{enumerate}
+    \item The message signal was fed into the multiplier circuit along with the high-frequency carrier signal to generate the modulated signal.
+    \item The output was observed using:
+    \begin{itemize}
+        \item Time domain signal (Waveform)
+        \item Frequency domain signal (Spectrum) via Power Spectral Density (PSD) block
+    \end{itemize}
+    \item The modulated signal was passed through a second multiplier for demodulation.
+    \item The demodulated signal was filtered using a low-pass filter (2 kHz cutoff, 4th order).
+    \item The filtered output was displayed in both time and frequency domains.
+    \item The experiment was executed in a while loop for continuous signal generation.
+    \item Sample Size and Sample Rate were varied to analyze their impact.
+\end{enumerate}
+
+\section{Observations and Results}
+
+The experimental results demonstrated successful modulation and demodulation:
+
+\begin{table}[h]
+    \centering
+    \caption{Key Parameters and Observations}
+    \begin{tabular}{ll}
+        \toprule
+        Parameter & Value/Observation \\
+        \midrule
+        Message Frequency & 1 kHz \\
+        Carrier Frequency & 10 kHz \\
+        Sideband Frequencies & 9 kHz and 11 kHz \\
+        Carrier Suppression & Successful \\
+        Signal Recovery & Accurate \\
+        \bottomrule
+    \end{tabular}
+    \label{tab:results}
+\end{table}
+
+
+
+\newpage
+Graph 1: Time Domain Representation of Modulated Signal
+ \begin{figure}
+     \centering
+     \includegraphics[width=0.6\linewidth]{G.png}
+     \caption{The modulated signal in the time domain shows an amplitude variation corresponding to the message signal, without a visible carrier component.}
+     \label{fig:enter-label}
+ \end{figure}
+
+Graph 2: Frequency Domain Representation of Modulated Signal
+\begin{figure}
+    \centering
+    \includegraphics[width=0.6\linewidth]{JJe.png}
+    \caption{The spectrum displays two sidebands at (carrier ± message frequency), i.e., 9 kHz and 11 kHz, while the carrier at 10 kHz is significantly suppressed, confirming successful modulation.}
+    \label{fig:enter-label}
+\end{figure}
+
+\newpage
+Graph 3: Filtered Waveform 
+\begin{figure}
+    \centering
+    \includegraphics[width=0.6\linewidth]{NJML.png}
+    \caption{The recovered signal in the time domain closely resembles the original modulating signal, confirming successful demodulation and filtering.
+After passing through the low-pass filter, the recovered signal in the time domain closely resembles the original modulating signal, indicating successful demodulation}
+    \label{fig:enter-label}
+\end{figure}
+
+Graph 4: Filtered Spectrum
+\begin{figure}
+    \centering
+    \includegraphics[width=0.6\linewidth]{JHKG.png}
+    \caption{The spectrum of the demodulated signal shows that the unwanted high-frequency components have been filtered out, retaining only the original message signal.
+The spectrum of the demodulated signal shows that the unwanted high-frequency components have been filtered out, retaining only the original message signal.
+}
+    \label{fig:enter-label}
+\end{figure}
+
+\newpage
+\section{Additional Experiments}
+
+\subsection{Phase Shift Experiment}
+
+\begin{itemize}
+    \item No phase shift when same carrier frequency was used
+    \begin{figure}
+        \centering
+        \includegraphics[width=0.7\linewidth]{HKJLK.png}
+        \caption{}
+        \label{fig:enter-label}
+    \end{figure}
+    
+    \item Phase shift observed with different carrier frequency
+    \begin{figure}
+        \centering
+        \includegraphics[width=0.7\linewidth]{CF.png}
+        \caption{}
+        \label{fig:enter-label}
+    \end{figure}
+\end{itemize}
+
+\newpage
+\subsection{Error Experiment}
+
+•	In this experiment, two completely unrelated signals were used in the modulation process instead of a properly synchronized message and carrier signal.
+
+•	As a result, the output waveform became distorted and unpredictable due to the lack of coherence between the signals.
+\begin{figure}
+    \centering
+    \includegraphics[width=0.7\linewidth]{JLKK.png}
+    \caption{}
+    \label{fig:enter-label}
+\end{figure}
+
+\subsection{Clipping Experiment}
+
+•	This experiment examined the effect of amplitude clipping on the modulated signal.
+
+•	 When the signal exceeded certain amplitude limits, parts of the waveform were cut off, leading to signal distortion.
+\begin{figure}
+    \centering
+    \includegraphics[width=0.7\linewidth]{MLL;.png}
+    \caption{}
+    \label{fig:enter-label}
+\end{figure}
+
+\newpage
+\section{Applications of DSB-SC}
+
+DSB-SC modulation finds applications in:
+
+\begin{itemize}
+    \item Radio communication systems
+    \item Broadcasting applications
+    \item Signal processing technologies where power efficiency is crucial
+\end{itemize}
+
+\section{Conclusion}
+
+This study successfully demonstrated the generation and demodulation of a DSB-SC signal, confirming the effectiveness of carrier suppression. The experimental results highlighted the advantages of DSB-SC in power efficiency and bandwidth utilization. However, challenges such as coherent detection and phase synchronization remain critical considerations. Future work can explore advanced demodulation techniques and real-world implementations in modern communication systems.
+
+\section{References}
+
+ [1] B. P. Lathi, "Modern Digital and Analog Communication Systems," 4th ed., Oxford University Press, 2010. [2] S. Haykin, "Communication Systems," 5th ed., Wiley, 2009. [3] J. G. Proakis and M. Salehi, "Fundamentals of Communication Systems," Pearson, 2006. [4] IEEE Transactions on Communications, Various Research Articles on DSB-SC Modulation.
+
+
+
+
+
+\clearpage
+\printbibliography
+
+\end{document}
